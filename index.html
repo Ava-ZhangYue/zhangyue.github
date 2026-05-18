@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zhang Yue 张悦 — Bridge & Connector</title>
+  <meta name="description" content="4 years at Huawei HQ. Employer Branding × International PR. Currently looking for what's next.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-elev: #0A0A0A;
+      --bg-card: rgba(255, 255, 255, 0.02);
+      --bg-card-hover: rgba(255, 255, 255, 0.04);
+      --text-main: #FAFAFA;
+      --text-soft: #A1A1AA;
+      --text-mute: #52525B;
+      --text-faint: #3F3F46;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --accent-violet: #A78BFA;
+      --accent-blue: #60A5FA;
+      --accent-cyan: #22D3EE;
+      --status-green: #10B981;
+      
+      --font: 'Geist', 'Noto Sans SC', -apple-system, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { 
+      scroll-behavior: smooth; 
+      background: var(--bg);
+    }
+    
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.005em;
+      min-height: 100vh;
+    }
+    
+    /* ====== AMBIENT GLOWS (fixed) ====== */
+    .ambient {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(100px);
+      opacity: 0.6;
+    }
+    
+    .ambient-1 {
+      top: -10%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.25) 0%, transparent 60%);
+    }
+    
+    .ambient-2 {
+      top: 20%;
+      right: -20%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 60%);
+    }
+    
+    .ambient-3 {
+      bottom: 10%;
+      left: 30%;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, transparent 60%);
+    }
+    
+    /* ====== NOISE / GRAIN ====== */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      mix-blend-mode: overlay;
+    }
+    
+    /* ====== CONTAINER ====== */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    /* ====== TOPBAR ====== */
+    .topbar {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .logo {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.5);
+    }
+    
+    .top-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 100px;
+      font-family: var(--font);
+      font-size: 13px;
+      color: var(--status-green);
+      letter-spacing: -0.005em;
+    }
+    
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-green);
+      box-shadow: 0 0 10px var(--status-green);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+    
+    /* ====== HERO ====== */
+    .hero {
+      padding: 120px 0 140px;
+      position: relative;
+    }
+    
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-soft);
+      letter-spacing: 0.05em;
+      margin-bottom: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent-violet), transparent);
+    }
+    
+    .hero-name {
+      font-size: clamp(72px, 13vw, 200px);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #FAFAFA 0%, #71717A 130%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    
+    .hero-name-cn {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(20px, 2.5vw, 32px);
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      color: var(--text-mute);
+      margin-bottom: 64px;
+      padding-left: 4px;
+    }
+    
+    .hero-tagline {
+      font-size: clamp(28px, 4vw, 56px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      max-width: 920px;
+      margin-bottom: 24px;
+    }
+    
+    .gradient {
+      background: linear-gradient(135deg, #C4B5FD 0%, #93C5FD 50%, #67E8F9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+    }
+    
+    .hero-tagline-cn {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(15px, 1.5vw, 18px);
+      color: var(--text-soft);
+      letter-spacing: 0.05em;
+      max-width: 700px;
+      line-height: 1.7;
+      margin-bottom: 64px;
+    }
+    
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-soft);
+      letter-spacing: 0;
+    }
+    
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .hero-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-faint);
+    }
+    
+    .hero-cta {
+      margin-top: 56px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: -0.005em;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    
+    .btn-primary {
+      background: var(--text-main);
+      color: var(--bg);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255, 255, 255, 0.12);
+    }
+    
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+    
+    .btn-arrow {
+      transition: transform 0.25s;
+    }
+    
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+    
+    /* ====== SECTIONS ====== */
+    section {
+      padding: 140px 0;
+      position: relative;
+    }
+    
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-violet);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent-violet), transparent);
+    }
+    
+    .section-title {
+      font-size: clamp(40px, 5.5vw, 72px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      margin-bottom: 80px;
+      background: linear-gradient(180deg, #FAFAFA 0%, #A1A1AA 120%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 800px;
+    }
+    
+    .section-title-cn {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.32em;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--text-faint);
+      display: block;
+      margin-top: 16px;
+      -webkit-text-fill-color: var(--text-faint);
+    }
+    
+    /* ====== ABOUT ====== */
+    .about-text {
+      max-width: 740px;
+    }
+    
+    .about-text p {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 28px;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+    }
+    
+    .about-text p:last-child { margin-bottom: 0; }
+    
+    .about-text .em {
+      color: transparent;
+      background: linear-gradient(135deg, #C4B5FD, #93C5FD);
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-weight: 500;
+    }
+    
+    /* ====== STORY ====== */
+    .story-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    
+    .story-item {
+      display: grid;
+      grid-template-columns: 1fr 2.3fr;
+      gap: 64px;
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .story-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .story-item:hover {
+      padding-left: 16px;
+      padding-right: 16px;
+      background: rgba(255, 255, 255, 0.015);
+      border-radius: 12px;
+      border-top-color: var(--border-strong);
+    }
+    
+    .story-item:hover .story-index {
+      color: var(--accent-violet);
+    }
+    
+    .story-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    
+    .story-index {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--text-mute);
+      transition: color 0.3s;
+    }
+    
+    .story-when {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+    
+    .story-title {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(22px, 2.3vw, 32px);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+      letter-spacing: 0;
+      margin-top: 4px;
+    }
+    
+    .story-body {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+    
+    .story-body p { margin-bottom: 18px; }
+    .story-body p:last-child { margin-bottom: 0; }
+    
+    .story-body .em {
+      color: var(--text-main);
+      font-weight: 500;
+      background: linear-gradient(180deg, transparent 70%, rgba(167, 139, 250, 0.25) 70%);
+      padding: 0 2px;
+    }
+    
+    /* ====== NEXT ====== */
+    .next-body {
+      max-width: 880px;
+    }
+    
+    .next-intro {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(17px, 1.8vw, 20px);
+      line-height: 1.8;
+      color: var(--text-soft);
+      margin-bottom: 56px;
+      max-width: 720px;
+    }
+    
+    .next-statement {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(28px, 3.8vw, 48px);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0;
+      color: var(--text-main);
+      padding: 56px 40px;
+      margin: 0 -40px 56px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.06) 0%, rgba(96, 165, 250, 0.06) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .next-statement::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 60%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 60%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+    
+    .next-statement .big {
+      background: linear-gradient(135deg, #C4B5FD, #93C5FD, #67E8F9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+    
+    .next-statement .em {
+      color: var(--text-main);
+      font-weight: 600;
+      background: linear-gradient(180deg, transparent 65%, rgba(167, 139, 250, 0.35) 65%);
+      padding: 0 4px;
+    }
+    
+    .next-outro {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(17px, 1.8vw, 20px);
+      line-height: 1.8;
+      color: var(--text-soft);
+      max-width: 720px;
+    }
+    
+    .next-outro .em {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    
+    /* ====== CONTACT ====== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 64px;
+      max-width: 800px;
+    }
+    
+    .contact-card {
+      padding: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.3s;
+      backdrop-filter: blur(20px);
+    }
+    
+    .contact-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-mute);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+    }
+    
+    .contact-value {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    
+    .contact-value a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .contact-value a:hover {
+      color: var(--accent-violet);
+    }
+    
+    .resume-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 32px;
+      background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-blue) 100%);
+      color: var(--bg);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.3), 0 8px 32px rgba(167, 139, 250, 0.25);
+    }
+    
+    .resume-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.5), 0 12px 40px rgba(167, 139, 250, 0.35);
+    }
+    
+    .resume-cta::after {
+      content: '↓';
+      transition: transform 0.3s;
+    }
+    
+    .resume-cta:hover::after {
+      transform: translateY(3px);
+    }
+    
+    /* ====== FOOTER ====== */
+    footer {
+      padding: 48px 0 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 80px;
+    }
+    
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-mute);
+      letter-spacing: 0.03em;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    
+    /* ====== ANIMATIONS ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .anim {
+      animation: fadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.4s; }
+    .d4 { animation-delay: 0.6s; }
+    .d5 { animation-delay: 0.85s; }
+    .d6 { animation-delay: 1.1s; }
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 900px) {
+      .wrap { padding: 0 24px; }
+      .hero { padding: 80px 0 100px; }
+      .hero-name-cn { margin-bottom: 48px; }
+      .hero-tagline { font-size: 28px; }
+      .hero-meta { font-size: 12px; gap: 12px; }
+      .story-item { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+      .story-item:hover { padding-left: 0; padding-right: 0; }
+      .next-statement { padding: 36px 24px; margin: 0 -24px 40px; font-size: 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+      section { padding: 90px 0; }
+      .section-title { margin-bottom: 56px; }
+    }
+    
+    @media (max-width: 480px) {
+      .wrap { padding: 0 20px; }
+      .topbar { flex-direction: column; gap: 14px; align-items: flex-start; }
+      .top-status { font-size: 11px; padding: 5px 10px; }
+      .hero-cta { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ====== AMBIENT GLOWS ====== -->
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+  <div class="ambient ambient-3"></div>
+  
+  <!-- ====== TOPBAR ====== -->
+  <header class="wrap topbar anim d1">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span>YZ — 2026</span>
+    </div>
+    <div class="top-status">
+      <span class="status-dot"></span>
+      <span>Open to new opportunities</span>
+    </div>
+  </header>
+  
+  <!-- ====== HERO ====== -->
+  <section class="wrap hero">
+    <div class="hero-eyebrow anim d2">PORTFOLIO / 01</div>
+    
+    <h1 class="hero-name anim d2">Zhang Yue.</h1>
+    <p class="hero-name-cn anim d3">张　悦</p>
+    
+    <h2 class="hero-tagline anim d4">
+      A <span class="gradient">bridge</span> & connector.<br>
+      Connecting <span class="gradient">technology</span> with people.
+    </h2>
+    <p class="hero-tagline-cn anim d4">
+      桥梁与连接者。连接技术与大众，连接人与人。
+    </p>
+    
+    <div class="hero-meta anim d5">
+      <span class="hero-meta-item">Brand & Comms</span>
+      <span class="hero-meta-dot"></span>
+      <span class="hero-meta-item">4 years at Huawei HQ</span>
+      <span class="hero-meta-dot"></span>
+      <span class="hero-meta-item">CUHK · Corporate Comms (MA)</span>
+      <span class="hero-meta-dot"></span>
+      <span class="hero-meta-item">Shenzhen, CN</span>
+    </div>
+    
+    <div class="hero-cta anim d6">
+      <a href="#story" class="btn btn-primary">Read my story <span class="btn-arrow">→</span></a>
+      <a href="#contact" class="btn btn-secondary">Get in touch</a>
+    </div>
+  </section>
+  
+  <!-- ====== ABOUT ====== -->
+  <section class="wrap reveal" id="about">
+    <div class="section-eyebrow">02 / ABOUT</div>
+    <h2 class="section-title">
+      Who I am
+      <span class="section-title-cn">关于</span>
+    </h2>
+    
+    <div class="about-text">
+      <p>我是一个 <span class="em">在主流选择前会停下来想想</span> 的人。</p>
+      <p>也是一个 <span class="em">在拥有自主权和专业话语权时会发光</span> 的人。</p>
+      <p>本科 HR、硕士企业传播。两个领域的交叉点，一直是我寻找独特优势的方式——做 HR 的人不懂传播，做传播的人不懂人；而我刚好都懂一点。</p>
+      <p>我喜欢和真正在做事的人共事。比起被光环或薪水驱动，更让我兴奋的是—— <span class="em">成为那个让连接发生的人</span>。</p>
+    </div>
+  </section>
+  
+  <!-- ====== STORY ====== -->
+  <section class="wrap reveal" id="story">
+    <div class="section-eyebrow">03 / STORY</div>
+    <h2 class="section-title">
+      Five moments
+      <span class="section-title-cn">几个转折</span>
+    </h2>
+    
+    <div class="story-items">
+      
+      <article class="story-item">
+        <div class="story-meta">
+          <div class="story-index">— 01 / TENCENT</div>
+          <div class="story-when">2019 / 大三</div>
+          <h3 class="story-title">在腾讯的发现</h3>
+        </div>
+        <div class="story-body">
+          <p>那年在腾讯 HR 部门实习。隔壁是雇主品牌部门，他们做的内容总让我多看一眼。<span class="em">某一刻意识到，那才是我想做的事</span>。</p>
+          <p>第二年我放弃了 985 保研，放弃了港大经济学 offer，选了港中文企业传播。外人看是"放弃主流选择"——对我来说，是 <span class="em">锚定一条更窄的路</span>。</p>
+        </div>
+      </article>
+      
+      <article class="story-item">
+        <div class="story-meta">
+          <div class="story-index">— 02 / HUAWEI</div>
+          <div class="story-when">2022–2024 / 雇主品牌</div>
+          <h3 class="story-title">和技术人对话</h3>
+        </div>
+        <div class="story-body">
+          <p>毕业后进华为，做我最想做的事。</p>
+          <p>我享受和研究所所长聊技术前沿，享受听天才少年讲他们在研究什么，享受技术学生反过来问我职业的问题。也享受作为项目管理人，跟一个 6 个月、百万预算的全球招聘 TVC 一帧帧地落地—— <span class="em">那种最终呈现出的科技感，我至今记得</span>。</p>
+        </div>
+      </article>
+      
+      <article class="story-item">
+        <div class="story-meta">
+          <div class="story-index">— 03 / THE X</div>
+          <div class="story-when">2024 / 一篇文章</div>
+          <h3 class="story-title">关于 "X"</h3>
+        </div>
+        <div class="story-body">
+          <p>那两年我写过很多内容，但有一篇至今特别——《选择华为的 X 个理由》。</p>
+          <p>当时我看了大量同行推文，标题清一色是"选择XX的 N 个理由"。我把 N 换成了 X—— <span class="em">X 代表未知，代表探索，是方程式里的 X</span>，更有科技感。</p>
+          <p>一群人因为这个 X 找到了我，问我"为什么用 X"。后来，我加入了他们。</p>
+        </div>
+      </article>
+      
+      <article class="story-item">
+        <div class="story-meta">
+          <div class="story-index">— 04 / CRAFT</div>
+          <div class="story-when">2024 / 一次转岗</div>
+          <h3 class="story-title">简单 · 精炼 · 有质感</h3>
+        </div>
+        <div class="story-body">
+          <p>我开始和一位资深前辈共事。她负责的是一位高级别高管的对外表达。</p>
+          <p>在她之前，我的文字常常掉进华丽辞藻的陷阱——自以为高级，实则让人读不懂。她教我的不是公关技巧，是 <span class="em">对文字的克制</span>：简单、精炼、有质感。</p>
+          <p>还有件好笑的事：每周和美国同事英文开会，会议纪要是我写——两小时英文会议，输出一份中文纪要。以前我看不起会议纪要这种活，没想到这件小事让我练出了功夫。后来去别的部门，发现别人都不如我会写。</p>
+        </div>
+      </article>
+      
+      <article class="story-item">
+        <div class="story-meta">
+          <div class="story-index">— 05 / GLOBAL PR</div>
+          <div class="story-when">2025 / 国际媒体</div>
+          <h3 class="story-title">从"对技术人"到"对买单的人"</h3>
+        </div>
+        <div class="story-body">
+          <p>之后我加入了公司的国际媒体事务部。</p>
+          <p>在这里学到的不再是新媒体、内容创作那一套——是面向传统媒体的打法、海外舆情的处理、和 <span class="em">"买单的人"</span> 沟通的语言。</p>
+          <p>同样一件事，对研发人员我可以省去解释技术词；对客户我要说清"这能让你赚钱"。我开始成为一个翻译者——在不同语言体系的人之间，搭一座桥。</p>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <!-- ====== NEXT ====== -->
+  <section class="wrap reveal" id="next">
+    <div class="section-eyebrow">04 / WHAT'S NEXT</div>
+    <h2 class="section-title">
+      What I'm looking for
+      <span class="section-title-cn">我在寻找什么</span>
+    </h2>
+    
+    <div class="next-body">
+      <p class="next-intro">
+        在大公司、大平台 4 年，我已经接触过整条传播链路的每一个环节——从内容创作到危机应对，从面对技术大牛到面对外媒决策者，从技术端到销售端。
+      </p>
+      
+      <div class="next-statement">
+        我觉得是时候 <span class="big">一试</span> 了——<br>
+        去那种真正在做事的地方，<br>
+        周围都是专注、克制、不善表达的研发人员，<br>
+        而我，<span class="em">正好可以把他们想说的，对外说出来</span>。
+      </div>
+      
+      <p class="next-outro">
+        不限定行业。我在寻找一个让我重新 <span class="em">"享受工作"</span> 的地方——有自主权，有专业话语权，有一群 <span class="em">值得我帮他们说话</span> 的人。
+      </p>
+    </div>
+  </section>
+  
+  <!-- ====== CONTACT ====== -->
+  <section class="wrap reveal" id="contact">
+    <div class="section-eyebrow">05 / CONTACT</div>
+    <h2 class="section-title">
+      Get in touch
+      <span class="section-title-cn">取得联系</span>
+    </h2>
+    
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="contact-label">Email</span>
+        <div class="contact-value"><a href="mailto:zhangyue_ines@163.com">zhangyue_ines@163.com</a></div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-label">Phone</span>
+        <div class="contact-value"><a href="tel:+8613682564362">+86 136 8256 4362</a></div>
+      </div>
+    </div>
+    
+    <a href="./张悦_简历.pdf" class="resume-cta" target="_blank">Download Resume (PDF)</a>
+  </section>
+  
+  <!-- ====== FOOTER ====== -->
+  <footer class="wrap">
+    <div class="footer-row">
+      <span>© Zhang Yue 张悦 — 2026</span>
+      <span>Designed with care, in Shenzhen</span>
+    </div>
+  </footer>
+  
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -80px 0px' });
+    
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
